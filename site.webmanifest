@@ -1,0 +1,21 @@
+{
+    "name": "TypingJourney",
+    "short_name": "TypingJourney",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#0f172a",
+    "theme_color": "#0f172a",
+    "description": "Free touch typing practice from beginner to pro.",
+    "icons": [
+      {
+        "src": "assets/images/favicon.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+       {
+        "src": "assets/images/favicon.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+}

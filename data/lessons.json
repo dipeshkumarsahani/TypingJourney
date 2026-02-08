@@ -1,0 +1,242 @@
+[
+  {
+    "id": "beg_01_01",
+    "level": "Beginner",
+    "title": "Home Row - Single Keys",
+    "text": "a a a a a s s s s s d d d d d f f f f f j j j j j k k k k k l l l l l ; ; ; ; ;",
+    "wpm_target": 15,
+    "accuracy_target": 90
+  },
+  {
+    "id": "beg_01_02",
+    "level": "Beginner",
+    "title": "Home Row - Two Keys",
+    "text": "a s a s a s d f d f d f j k j k j k l ; l ; l ;",
+    "wpm_target": 15,
+    "accuracy_target": 90
+  },
+  {
+    "id": "beg_01_03",
+    "level": "Beginner",
+    "title": "Home Row - Groups",
+    "text": "asdf jkl; asdf jkl; aa ss dd ff jj kk ll ;; asdf jkl;",
+    "wpm_target": 15,
+    "accuracy_target": 90
+  },
+  {
+    "id": "beg_01_04",
+    "level": "Beginner",
+    "title": "Home Row - Words",
+    "text": "sad dad fall ask lad flask",
+    "wpm_target": 15,
+    "accuracy_target": 90
+  },
+  {
+    "id": "beg_01_05",
+    "level": "Beginner",
+    "title": "Home Row - Lines",
+    "text": "asdf jkl; asdf jkl; sad lad ask dad fall ask sad lad",
+    "wpm_target": 15,
+    "accuracy_target": 90
+  },
+  {
+    "id": "beg_02_01",
+    "level": "Beginner",
+    "title": "Top Row - Single Keys",
+    "text": "q q q q w w w w e e e e r r r r p p p p o o o o i i i i u u u u",
+    "wpm_target": 20,
+    "accuracy_target": 92
+  },
+  {
+    "id": "beg_02_02",
+    "level": "Beginner",
+    "title": "Top Row - Two Keys",
+    "text": "q w q w e r e r p o p o i u i u",
+    "wpm_target": 20,
+    "accuracy_target": 92
+  },
+  {
+    "id": "beg_02_03",
+    "level": "Beginner",
+    "title": "Top Row - Groups",
+    "text": "qwer poiu qwer poiu qq ww ee rr pp oo ii uu qwer poiu",
+    "wpm_target": 20,
+    "accuracy_target": 92
+  },
+  {
+    "id": "beg_02_04",
+    "level": "Beginner",
+    "title": "Top Row - Words",
+    "text": "we you power pour wire equip",
+    "wpm_target": 20,
+    "accuracy_target": 92
+  },
+  {
+    "id": "beg_03_01",
+    "level": "Beginner",
+    "title": "Number Row - Basics",
+    "text": "1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 0 0",
+    "wpm_target": 20,
+    "accuracy_target": 92
+  },
+  {
+    "id": "beg_03_02",
+    "level": "Beginner",
+    "title": "Number Row - Mixed",
+    "text": "12 34 56 78 90 1990 2026 12345 67890",
+    "wpm_target": 20,
+    "accuracy_target": 92
+  },
+  {
+    "id": "elem_01_01",
+    "level": "Elementary",
+    "title": "High-Frequency Words",
+    "text": "the you can type fast",
+    "wpm_target": 30,
+    "accuracy_target": 94
+  },
+  {
+    "id": "elem_01_02",
+    "level": "Elementary",
+    "title": "Word Groups",
+    "text": "the cat you can she sells sea shells",
+    "wpm_target": 30,
+    "accuracy_target": 94
+  },
+  {
+    "id": "elem_01_03",
+    "level": "Elementary",
+    "title": "Short Sentences",
+    "text": "You can type. She sells shells. The cat runs.",
+    "wpm_target": 30,
+    "accuracy_target": 94
+  },
+  {
+    "id": "elem_02_01",
+    "level": "Elementary",
+    "title": "Symbol Basics",
+    "text": "! @ # $ % ^ & * ( ) - _ + =",
+    "wpm_target": 25,
+    "accuracy_target": 94
+  },
+  {
+    "id": "elem_02_02",
+    "level": "Elementary",
+    "title": "Email & Chat Symbols",
+    "text": "user@example.com #hashtag $100 50% (bracket) smile :)",
+    "wpm_target": 25,
+    "accuracy_target": 94
+  },
+  {
+    "id": "int_01_01",
+    "level": "Intermediate",
+    "title": "High-Usage Words",
+    "text": "people because before typing practice",
+    "wpm_target": 45,
+    "accuracy_target": 95
+  },
+  {
+    "id": "int_01_02",
+    "level": "Intermediate",
+    "title": "Phrase Chains",
+    "text": "practice builds speed typing needs accuracy consistency matters",
+    "wpm_target": 45,
+    "accuracy_target": 95
+  },
+  {
+    "id": "int_02_01",
+    "level": "Intermediate",
+    "title": "Brackets & Punctuation",
+    "text": "[Square] {Curly} (Round) <Angle> ; : ' \" / ? . ,",
+    "wpm_target": 40,
+    "accuracy_target": 95
+  },
+  {
+    "id": "int_02_02",
+    "level": "Intermediate",
+    "title": "Math & Logic",
+    "text": "10 + 2 = 12; 50 / 5 = 10; x > y; a != b; true && false",
+    "wpm_target": 40,
+    "accuracy_target": 95
+  },
+  {
+    "id": "int_03_01",
+    "level": "Intermediate",
+    "title": "Paragraph Practice",
+    "text": "Typing daily improves speed and accuracy. Consistent practice builds confidence and control. Use all your fingers for the best results.",
+    "wpm_target": 45,
+    "accuracy_target": 95
+  },
+  {
+    "id": "adv_01_01",
+    "level": "Advanced",
+    "title": "Capital Control",
+    "text": "The Practice Typing Speed of the Quick Brown Fox",
+    "wpm_target": 60,
+    "accuracy_target": 96
+  },
+  {
+    "id": "adv_01_02",
+    "level": "Advanced",
+    "title": "Complex Punctuation",
+    "text": "Hello, world! Practice daily. Speed improves; accuracy matters. Don't stop now--keep going!",
+    "wpm_target": 60,
+    "accuracy_target": 96
+  },
+  {
+    "id": "adv_02_01",
+    "level": "Advanced",
+    "title": "Programmer's Warmup",
+    "text": "camelCase Snake_Case PascalCase SCREAMING_SNAKE_CASE kebab-case dot.notation",
+    "wpm_target": 55,
+    "accuracy_target": 98
+  },
+  {
+    "id": "adv_02_02",
+    "level": "Advanced",
+    "title": "HTML Tagging",
+    "text": "<html> <head> <title>My Site</title> </head> <body> <div id='main'>Content</div> </body> </html>",
+    "wpm_target": 55,
+    "accuracy_target": 98
+  },
+  {
+    "id": "pro_01_01",
+    "level": "Pro",
+    "title": "Professional Paragraphs",
+    "text": "TypingJourney is designed to guide learners from beginner to professional level using structured, progressive typing exercises. Mastering the keyboard opens doors to higher productivity.",
+    "wpm_target": 80,
+    "accuracy_target": 98
+  },
+  {
+    "id": "pro_01_02",
+    "level": "Pro",
+    "title": "Legal & Technical",
+    "text": "Ideally, the precision of legal text (e.g., Section 4, Paragraph 2) requires absolute accuracy. Errors in technical documentation can lead to severe system failures; therefore, double-check every value.",
+    "wpm_target": 75,
+    "accuracy_target": 99
+  },
+  {
+    "id": "pro_02_01",
+    "level": "Pro",
+    "title": "Code: JavaScript Function",
+    "text": "function calculateSpeed(words, time) { const wpm = (words / 5) / (time / 60); return Math.round(wpm); }",
+    "wpm_target": 60,
+    "accuracy_target": 100
+  },
+  {
+    "id": "pro_02_02",
+    "level": "Pro",
+    "title": "Code: CSS Blocks",
+    "text": ".container { display: flex; justify-content: center; align-items: center; background-color: #f0f0f0; margin: 0 auto; }",
+    "wpm_target": 60,
+    "accuracy_target": 100
+  },
+  {
+    "id": "pro_03_01",
+    "level": "Pro",
+    "title": "The Ultimate Test",
+    "text": "The quick brown fox jumps over the lazy dog. 1234567890. !@#$%^&*(). function test() { return true; } End of the line.",
+    "wpm_target": 90,
+    "accuracy_target": 99
+  }
+]

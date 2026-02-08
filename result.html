@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test Result – Check Your WPM and Accuracy</title>
+    <meta name="description"
+        content="View your typing test results including speed (WPM), accuracy, and error analysis. Track your progress.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://typingjourney.app/result.html">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TypingJourney</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="levels.html">Levels</a>
+                <a href="modes.html">Modes</a>
+                <button id="theme-toggle" class="btn"
+                    style="background:none; border:none; font-size: 1.2rem; margin-left: 1rem; cursor: pointer;">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div style="width: 100%; max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
+            <h1 style="margin-bottom: 2rem; text-align: center;">Your Typing Test Result</h1>
+
+            <div class="card" style="max-width: 600px; margin: 0 auto; padding: 3rem; text-align: center;">
+                <div style="font-size: 4rem; font-weight: 700; color: var(--primary-color);" id="result-wpm">0</div>
+                <div style="margin-bottom: 2rem; color: var(--muted-text);">Words Per Minute</div>
+
+                <div style="display: flex; justify-content: space-around; margin-bottom: 2rem;">
+                    <div>
+                        <div class="stat-value" id="result-acc">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="result-errors">0</div>
+                        <div class="stat-label">Errors</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="result-time">0s</div>
+                        <div class="stat-label">Time</div>
+                    </div>
+                </div>
+
+                <div id="feedback-message" style="margin-bottom: 2rem; font-weight: 600;"></div>
+
+                <div class="cta-buttons">
+                    <button id="try-again-btn" class="btn btn-primary">Try Again</button>
+                    <!-- Next Lesson Button (Hidden by default) -->
+                    <button id="next-lesson-btn" class="btn btn-primary hidden">Next Lesson →</button>
+                </div>
+            </div>
+
+            <div class="ad-banner" style="margin-top: 2rem;">
+                <!-- 
+                    ⭐⭐ ADSENSE PLACEMENT: RESULT BOTTOM BANNER ⭐⭐
+                    Recommended Size: 728x90 (Desktop) / 300x250 (Mobile)
+                    PASTE YOUR CODE HERE:
+                -->
+                <span>Ad Space (Bottom Banner) - 728x90</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="progress-notice"
+            style="text-align: center; margin-bottom: 2rem; padding: 1rem; border-top: 1px solid #eee;">
+            <p style="font-size: 0.9rem; color: var(--muted-text);">
+                <span style="display: block; margin-bottom: 0.5rem;">💾 <strong>Privacy Notice:</strong> Your progress
+                    is saved on this device only.</span>
+                <button onclick="Progress.resetProgress()" class="btn btn-danger" style="margin-top: 0.5rem;">Reset
+                    Progress</button>
+            </p>
+        </div>
+        <p>&copy; 2026 TypingJourney. Keep practicing!</p>
+    </footer>
+
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/adsControl.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+        // Simple result logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const wpm = params.get('wpm') || 0;
+            const acc = params.get('acc') || 0;
+            const errors = params.get('errors') || 0;
+            const time = params.get('time') || 0;
+            const passed = params.get('passed') === 'true';
+            const lessonId = params.get('id');
+
+            document.getElementById('result-wpm').textContent = Math.round(wpm);
+            document.getElementById('result-acc').textContent = Math.round(acc) + '%';
+            document.getElementById('result-errors').textContent = errors;
+            document.getElementById('result-time').textContent = time + 's';
+
+            const feedback = document.getElementById('feedback-message');
+            const nextBtn = document.getElementById('next-lesson-btn');
+            const tryAgainBtn = document.getElementById('try-again-btn');
+
+            if (passed) {
+                feedback.textContent = "Great job! You passed this level.";
+                feedback.style.color = "var(--accent-color)";
+
+                // If passed, Try Again becomes secondary, Next becomes Primary
+                tryAgainBtn.className = 'btn btn-secondary';
+
+                // Fetch lessons to find the next one
+                fetch('data/lessons.json')
+                    .then(response => response.json())
+                    .then(lessons => {
+                        const currentIndex = lessons.findIndex(l => l.id === lessonId);
+
+                        // We already have nextBtn reference
+                        if (currentIndex !== -1 && currentIndex < lessons.length - 1) {
+                            const nextLesson = lessons[currentIndex + 1];
+                            nextBtn.textContent = "Next Lesson: " + nextLesson.title;
+                            nextBtn.classList.remove('hidden');
+                            nextBtn.style.display = 'inline-block';
+                            nextBtn.onclick = () => window.location.href = `practice.html?id=${nextLesson.id}`;
+                        } else if (currentIndex === lessons.length - 1) {
+                            // Completed the VERY LAST lesson
+                            nextBtn.textContent = "🏆 Get Certificate";
+                            nextBtn.classList.remove('hidden');
+                            nextBtn.style.display = 'inline-block';
+                            // Make it gold/special
+                            nextBtn.style.backgroundColor = "#d4af37";
+                            nextBtn.style.color = "#000";
+                            nextBtn.onclick = () => window.location.href = 'certificate.html';
+                        } else {
+                            // No next lesson (not found or error)
+                            nextBtn.textContent = "Back to Levels";
+                            nextBtn.classList.remove('hidden');
+                            nextBtn.style.display = 'inline-block';
+                            nextBtn.onclick = () => window.location.href = 'levels.html';
+                        }
+                    })
+                    .catch(e => {
+                        console.error("Error finding next lesson", e);
+                        nextBtn.textContent = "Back to Levels";
+                        nextBtn.classList.remove('hidden');
+                        nextBtn.style.display = 'inline-block';
+                        nextBtn.onclick = () => window.location.href = 'levels.html';
+                    });
+
+            } else {
+                feedback.textContent = "Keep trying! You didn't meet the targets yet.";
+                feedback.style.color = "var(--error-color)";
+                nextBtn.style.display = 'none';
+
+                // If failed, Try Again is Primary
+                tryAgainBtn.className = 'btn btn-primary';
+            }
+
+            tryAgainBtn.onclick = () => {
+                if (lessonId) window.location.href = `practice.html?id=${lessonId}`;
+                else window.location.href = 'practice.html'; // Default back to generic practice
+            };
+        });
+    </script>
+</body>
+
+</html>

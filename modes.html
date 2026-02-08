@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice Modes – Speed, Accuracy, and Relax Mode</title>
+    <meta name="description"
+        content="Practice typing with different modes: Time Attack, Relax Mode, and Custom Text. Challenge yourself and improve your typing skills.">
+    <meta name="keywords"
+        content="typing modes, speed test, time attack, relax typing, custom typing practice, typing games">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://typingjourney.app/modes.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://typingjourney.app/modes.html">
+    <meta property="og:title" content="Typing Practice Modes – Speed, Accuracy, and Relax Mode">
+    <meta property="og:description"
+        content="Practice typing using different modes including time attack, weak key practice, and relax mode.">
+    <meta property="og:image" content="https://typingjourney.app/assets/images/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://typingjourney.app/modes.html">
+    <meta property="twitter:title" content="Typing Practice Modes – Speed, Accuracy, and Relax Mode">
+    <meta property="twitter:description"
+        content="Practice typing using different modes including time attack, weak key practice, and relax mode.">
+    <meta property="twitter:image" content="https://typingjourney.app/assets/images/og-image.png">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TypingJourney</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="levels.html">Levels</a>
+                <a href="modes.html" class="active">Modes</a>
+                <a href="index.html#about">About</a>
+                <button id="theme-toggle" class="btn"
+                    style="background:none; border:none; font-size: 1.2rem; margin-left: 1rem; cursor: pointer;">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+
+
+        <div class="ad-banner" style="margin-bottom: 2rem;">
+            <!-- 
+                    ⭐⭐ ADSENSE PLACEMENT: TOP BANNER ⭐⭐
+                    Recommended Size: 728x90 (Desktop) / 320x50 (Mobile)
+                    PASTE YOUR CODE HERE:
+                -->
+            <span>Ad Space (Top Banner) - 728x90</span>
+        </div>
+
+        <h1 style="text-align: center; margin-bottom: 2rem;">Choose Your Practice Mode</h1>
+
+        <div class="mode-cards">
+            <div class="card">
+                <h3>Relax Mode</h3>
+                <p>No timer, no pressure. Just type at your own pace to enjoy the rhythm.</p>
+                <a href="practice.html?mode=relax" class="btn btn-primary" style="margin-top: 1rem;">Start
+                    Relaxing</a>
+            </div>
+            <div class="card">
+                <h3>Time Attack</h3>
+                <p>Race against the clock! How many words can you type in 60 seconds?</p>
+                <a href="practice.html?mode=timeattack" class="btn btn-primary" style="margin-top: 1rem;">Start
+                    Race</a>
+            </div>
+            <div class="card">
+                <h3>Custom Text</h3>
+                <p>Paste your own text and practice typing it.</p>
+                <!-- Placeholder link -->
+                <button id="open-custom-btn" class="btn btn-primary" style="margin-top: 1rem;">Paste
+                    Text</button>
+            </div>
+        </div>
+
+        <div class="ad-banner">
+            <!-- 
+                    ⭐⭐ ADSENSE PLACEMENT: BOTTOM BANNER ⭐⭐
+                    Recommended Size: 728x90 or 300x250
+                    PASTE YOUR CODE HERE:
+                -->
+            <span>Ad Space</span>
+        </div>
+    </main>
+
+    <footer>
+        <p>TypingJourney is a free typing practice website designated for students and professionals. Improve your
+            typing speed and accuracy without distractions.</p>
+        <p>&copy; 2026 TypingJourney. All rights reserved.</p>
+    </footer>
+
+    <!-- Custom Text Modal -->
+    <div id="custom-text-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h2 style="margin-bottom: 1rem; color: var(--primary-color);">Custom Practice</h2>
+            <p style="margin-bottom: 1rem; color: var(--muted-text);">Paste your text below to practice.</p>
+            <textarea id="custom-text-input"
+                style="width: 100%; height: 150px; padding: 1rem; border-radius: 0.5rem; border: 1px solid #ccc; font-family: inherit; margin-bottom: 1rem; resize: vertical;"
+                placeholder="Paste text here..."></textarea>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button id="cancel-custom-btn" class="btn btn-secondary">Cancel</button>
+                <button id="start-custom-btn" class="btn btn-primary">Start Practice</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/adsControl.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('custom-text-modal');
+            const openBtn = document.getElementById('open-custom-btn');
+            const cancelBtn = document.getElementById('cancel-custom-btn');
+            const startBtn = document.getElementById('start-custom-btn');
+            const input = document.getElementById('custom-text-input');
+
+            openBtn.addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                input.focus();
+            });
+
+            cancelBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+
+            // Close on click outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.add('hidden');
+            });
+
+            startBtn.addEventListener('click', () => {
+                const text = input.value.trim();
+                if (text.length > 0) {
+                    localStorage.setItem('typingJourneyCustomText', text);
+                    window.location.href = 'practice.html?mode=custom';
+                } else {
+                    alert('Please enter some text to practice!');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

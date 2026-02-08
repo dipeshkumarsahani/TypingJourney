@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Levels – Beginner to Pro | TypingJourney</title>
+    <meta name="description"
+        content="Explore structured typing levels from beginner to professional. Step-by-step typing lessons to improve speed and accuracy.">
+    <meta name="keywords"
+        content="typing levels, beginner typing, intermediate typing, advanced typing, professional typing, typing lessons">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://typingjourney.app/levels.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://typingjourney.app/levels.html">
+    <meta property="og:title" content="Typing Levels – Beginner to Pro | TypingJourney">
+    <meta property="og:description"
+        content="Explore structured typing levels from beginner to professional and improve typing speed step by step.">
+    <meta property="og:image" content="https://typingjourney.app/assets/images/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://typingjourney.app/levels.html">
+    <meta property="twitter:title" content="Typing Levels – Beginner to Pro | TypingJourney">
+    <meta property="twitter:description"
+        content="Explore structured typing levels from beginner to professional and improve typing speed step by step.">
+    <meta property="twitter:image" content="https://typingjourney.app/assets/images/og-image.png">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TypingJourney</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="levels.html" class="active">Levels</a>
+                <a href="modes.html">Modes</a>
+                <a href="index.html#about">About</a>
+                <button id="theme-toggle" class="btn"
+                    style="background:none; border:none; font-size: 1.2rem; margin-left: 1rem; cursor: pointer;">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+
+
+        <div class="ad-banner" style="margin-bottom: 2rem;">
+            <!-- 
+                ⭐⭐ ADSENSE PLACEMENT: TOP BANNER ⭐⭐
+                Recommended Size: 
+                - Desktop: 728x90 (Leaderboard) or Responsive
+                - Mobile: 320x50 (Mobile Leaderboard) or 320x100
+                
+                PASTE YOUR ADSENSE CODE HERE:
+            -->
+            <span>Ad Space (Top Banner) - 728x90 / Responsive</span>
+        </div>
+
+        <h1 style="text-align: center; margin-bottom: 1rem;">Typing Levels Explained</h1>
+        <p style="text-align: center; color: var(--muted-text); margin-bottom: 2rem;">Complete lessons to unlock
+            new challenges.</p>
+
+        <div id="levels-container">
+            <!-- Levels will be injected here by JS -->
+            <p style="text-align: center; width: 100%;">Loading levels...</p>
+        </div>
+
+        <div class="ad-banner" style="margin-top: 4rem;">
+            <!-- Ad Placeholder -->
+            <span>Ad Space (Bottom Banner)</span>
+        </div>
+    </main>
+
+    <footer>
+        <div class="progress-notice"
+            style="text-align: center; margin-bottom: 2rem; padding: 1rem; border-top: 1px solid #eee;">
+            <p style="font-size: 0.9rem; color: var(--muted-text);">
+                <span style="display: block; margin-bottom: 0.5rem;">💾 <strong>Privacy Notice:</strong> Your progress
+                    is saved on this device only.</span>
+                <button onclick="Progress.resetProgress()" class="btn btn-danger" style="margin-top: 0.5rem;">Reset
+                    Progress</button>
+            </p>
+        </div>
+        <p>TypingJourney is a free typing practice website designated for students and professionals. Improve your
+            typing speed and accuracy without distractions.</p>
+        <p>&copy; 2026 TypingJourney. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/adsControl.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+        // Simple script to render levels based on saved progress (mockup logic for now)
+        // This will be replaced/enhanced by progress.js logic later
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // We need to fetch lessons to display them
+            fetch('data/lessons.json')
+                .then(response => response.json())
+                .then(lessons => {
+                    const container = document.getElementById('levels-container');
+                    container.innerHTML = ''; // Clear loading
+
+                    // Group by level
+                    const levels = {};
+                    lessons.forEach(lesson => {
+                        if (!levels[lesson.level]) levels[lesson.level] = [];
+                        levels[lesson.level].push(lesson);
+                    });
+
+                    const order = ["Beginner", "Elementary", "Intermediate", "Advanced", "Pro"];
+
+                    order.forEach(levelName => {
+                        if (levels[levelName]) {
+                            const levelSection = document.createElement('div');
+                            levelSection.className = 'level-group';
+                            levelSection.style.gridColumn = "1 / -1";
+                            levelSection.id = levelName; // Add ID for anchor linking
+                            levelSection.style.scrollMarginTop = "80px"; // Adjust for fixed header if needed
+                            levelSection.innerHTML = `<h2 style="margin-top: 2rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; color: var(--primary-color);">${levelName}</h2>`;
+                            container.appendChild(levelSection);
+
+                            const grid = document.createElement('div');
+                            grid.className = 'level-grid';
+                            grid.style.marginTop = '1rem';
+                            levelSection.appendChild(grid);
+
+                            // Sequential Logic:
+                            // A lesson is unlocked if:
+                            // 1. It is the FIRST lesson of the FIRST level (always unlocked if level is unlocked?)
+                            //    Actually, if level system is strictly sequential too:
+                            //    - First lesson of Beginner is always unlocked.
+                            //    - Any other lesson is unlocked ONLY IF strict previous lesson is completed.
+
+                            // However, let's respect the "Level Unlock" logic from progress.js too.
+                            // If level is locked, everything is locked.
+                            // If level is unlocked, we check lesson sequence.
+
+                            const isLevelUnlocked = Progress.isLevelUnlocked(levelName);
+
+                            levels[levelName].forEach((lesson, index) => {
+                                const card = document.createElement('div');
+                                card.className = 'card level-card';
+
+                                // Check lock status
+                                let isLocked = !isLevelUnlocked;
+
+                                if (!isLocked) {
+                                    // If level is unlocked, check if previous lesson in this specific level group was completed
+                                    // Or even stricter: Check if previous lesson globally was completed?
+                                    // Let's do per-level sequence for now for simplicity, or we can look at the lessons array index.
+
+                                    if (index > 0) {
+                                        const prevLesson = levels[levelName][index - 1];
+                                        if (!Progress.isLessonCompleted(prevLesson.id)) {
+                                            isLocked = true;
+                                        }
+                                    }
+                                }
+
+                                if (isLocked) {
+                                    card.classList.add('locked');
+                                }
+
+                                const completed = Progress.isLessonCompleted(lesson.id);
+                                const stats = Progress.getData().levelStats?.[levelName] || {};
+                                // Note: structured stats might be per level, but we want per lesson?
+                                // Current progress.js schema saves "completedLessons" ID list.
+                                // We don't strictly save best WPM *per lesson* in the optimized schema, only *per level*.
+                                // But we can check completion.
+
+                                let badgeHtml = '';
+                                if (completed) {
+                                    badgeHtml = `<span style="color: var(--accent-color); font-weight: bold; font-size: 0.8rem; display: block; margin-top: 0.5rem;">✓ Completed</span>`;
+                                } else if (isLocked) {
+                                    badgeHtml = `<span style="color: var(--muted-text); font-size: 0.8rem; display: block; margin-top: 0.5rem;">🔒 Locked</span>`;
+                                }
+
+                                card.innerHTML = `
+                                    <h3 style="font-size: 1.1rem; margin-bottom:0.5rem;">${lesson.title}</h3>
+                                    <p style="font-size: 0.9rem; color: var(--muted-text);">Target: ${lesson.wpm_target} WPM | ${lesson.accuracy_target}%</p>
+                                    ${badgeHtml}
+                                    <a href="${isLocked ? '#' : 'practice.html?id=' + lesson.id}" class="btn ${isLocked ? 'btn-secondary' : 'btn-primary'}" style="margin-top: 1rem; width: 100%; text-align: center; ${isLocked ? 'pointer-events: none; opacity: 0.5;' : ''}">${isLocked ? 'Locked' : 'Start'}</a>
+                                 `;
+                                grid.appendChild(card);
+                            });
+
+                            // Add level lock message if needed
+                            if (!isLevelUnlocked) {
+                                const lockMsg = document.createElement('p');
+                                lockMsg.textContent = "🔒 Level Locked - Complete previous levels first";
+                                lockMsg.style.color = "var(--muted-text)";
+                                lockMsg.style.textAlign = "center";
+                                lockMsg.style.marginTop = "1rem";
+                                levelSection.appendChild(lockMsg);
+                            }
+                        }
+                    });
+
+                    // Cleanup global check function since we handle it inline now
+                    // window.checkUnlockStatus = null; 
+
+                    // Handle hash scrolling after dynamic content load
+                    if (window.location.hash) {
+                        const id = window.location.hash.substring(1);
+                        setTimeout(() => {
+                            const element = document.getElementById(id);
+                            if (element) {
+                                element.scrollIntoView({ behavior: 'smooth' });
+                            }
+                        }, 100);
+                    }
+                });
+        });
+
+    </script>
+</body>
+
+</html>

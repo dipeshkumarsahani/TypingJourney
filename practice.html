@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice Online – Improve Speed and Accuracy</title>
+    <meta name="description"
+        content="Free typing practice to improve speed, accuracy, and confidence. Start instantly without login. Real-time WPM tracking.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://typingjourney.app/practice.html">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="site.webmanifest">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="practice-page">
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">TypingJourney</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="levels.html">Levels</a>
+                <a href="modes.html">Modes</a>
+                <button id="theme-toggle" class="btn"
+                    style="background:none; border:none; font-size: 1.2rem; margin-left: 1rem; cursor: pointer;">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div id="top-ad-container" class="ad-banner" style="margin-bottom: 2rem;">
+            <!-- 
+                ⭐⭐ ADSENSE PLACEMENT: PRACTICE TOP BANNER ⭐⭐
+                Note: This banner is automatically hidden when typing starts via adsControl.js.
+                
+                Recommended Size: 
+                - Desktop: 728x90 (Leaderboard)
+                - Mobile: 320x50 (Mobile Leaderboard)
+
+                PASTE YOUR ADSENSE CODE HERE:
+            -->
+            <span>Ad Space (Top Banner) - 728x90</span>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="wpm">0</div>
+                <div class="stat-label">WPM</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="accuracy">100%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="timeLeft">00:00</div>
+                <div class="stat-label">Time</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="errors">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+            <div class="stat-item" style="display: flex; align-items: center;">
+                <button id="restart-btn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.5rem 1rem;"
+                    title="Restart (Esc)">↻ Restart</button>
+            </div>
+        </div>
+
+        <div tabindex="0" class="typing-area" id="typing-area">
+            <!-- Text will be injected here -->
+            <span class="placeholder">Loading lesson...</span>
+        </div>
+
+        <div id="focus-overlay" class="modal-overlay hidden">
+            <div class="modal">
+                <h3>Paused / Click to Focus</h3>
+                <p>Click the typing area or press any key to resume.</p>
+            </div>
+        </div>
+
+        <p style="text-align: center; color: var(--muted-text); margin-top: 1rem;">
+            Start typing to begin the timer. Mistakes will be highlighted in red.
+        </p>
+
+        <div class="ad-banner" style="margin-top: 3rem;">
+            <!-- Ad Placeholder -->
+            <span>Ad Space (Practice Footer)</span>
+        </div>
+
+    </main>
+
+    <!-- Footer hidden during practice or minimal footer -->
+    <footer style="margin-top: auto;">
+        <p>&copy; 2026 TypingJourney. Practice makes perfect.</p>
+    </footer>
+
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/adsControl.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/typingEngine.js"></script>
+</body>
+
+</html>
